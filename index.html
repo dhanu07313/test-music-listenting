@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SonicPulse | Music Trends Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using a mock favicon for now -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎵</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">🎵</div>
+                <h1>SonicPulse</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">🎧</span>
+                    Listening History
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">🌍</span>
+                    Global Trends
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">👤</span>
+                    User Insights
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6d28d9&color=fff" alt="User Avatar">
+                </div>
+                <div class="user-info">
+                    <p class="name">Music Lover</p>
+                    <p class="status">Premium Member</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="Search artists, tracks, or genres...">
+                </div>
+                <div class="date-filter">
+                    <span>Last 30 Days</span>
+                    <span class="dropdown-icon">▼</span>
+                </div>
+            </header>
+
+            <div class="dashboard-header">
+                <h2>Overview</h2>
+                <p>Music listening activity summary</p>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card glass-card">
+                    <div class="metric-icon" style="background: rgba(109, 40, 217, 0.2); color: #a78bfa;">▶️</div>
+                    <div class="metric-info">
+                        <h3>Total Plays</h3>
+                        <p class="metric-value" id="total-plays">Loading...</p>
+                        <span class="metric-trend positive">↑ 12% vs last month</span>
+                    </div>
+                </div>
+                
+                <div class="metric-card glass-card">
+                    <div class="metric-icon" style="background: rgba(236, 72, 153, 0.2); color: #f472b6;">👥</div>
+                    <div class="metric-info">
+                        <h3>Unique Listeners</h3>
+                        <p class="metric-value" id="unique-listeners">Loading...</p>
+                        <span class="metric-trend positive">↑ 5% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-card">
+                    <div class="metric-icon" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">⏱️</div>
+                    <div class="metric-info">
+                        <h3>Avg Duration</h3>
+                        <p class="metric-value" id="avg-duration">Loading...</p>
+                        <span class="metric-trend neutral">− 0% vs last month</span>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-card">
+                    <div class="metric-icon" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24;">⏭️</div>
+                    <div class="metric-info">
+                        <h3>Skip Rate</h3>
+                        <p class="metric-value" id="skip-rate">Loading...</p>
+                        <span class="metric-trend negative">↓ 2% (Good)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Tables Section -->
+            <div class="content-split">
+                <section class="genre-trends glass-card">
+                    <div class="card-header">
+                        <h3>Top Genres Performance</h3>
+                        <button class="icon-btn">⋮</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="genre-table">
+                            <thead>
+                                <tr>
+                                    <th>Genre</th>
+                                    <th>Total Plays</th>
+                                    <th>Listeners</th>
+                                    <th>Avg Duration</th>
+                                    <th>Skip Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section class="top-artists glass-card">
+                   <div class="card-header">
+                        <h3>Trending Artists</h3>
+                        <button class="icon-btn">⋮</button>
+                    </div>
+                    <ul class="artist-list" id="artist-list">
+                        <!-- Data injected by JS -->
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
